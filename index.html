@@ -4,522 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F4EFE6">
+<meta name="theme-color" content="#F5F2EC">
 <title>One thing</title>
 <meta property="og:title" content="One thing">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F4EFE6; --paper-hi:#FBF8F2; --paper-2:#ECE4D7; --paper-3:#E3D9C9;
-  --ink:#1C1B19; --ink-2:#56514A; --ink-3:#8A8378; --rule:rgba(28,27,25,.16);
-  --acc:#7A2E2E; --acc-soft:rgba(122,46,46,.08);
-  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --hand:"Caveat","Segoe Print",cursive;
-  --pad:clamp(22px,5vw,64px);
+  --bg:#F5F2EC; --card:#FFFFFF; --line:#E4DED3;
+  --ink:#1D1F1E; --ink-2:#4F5452; --ink-3:#7C817E;
+  --acc:#1F5C5C; --acc-bg:#E7EFEE;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;background:var(--paper)}
-body{margin:0;color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden;
-  background:radial-gradient(120% 60% at 50% 0%,#F8F4EC 0%,rgba(248,244,236,0) 60%),var(--paper)}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.55;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .11 0 0 0 0 .1 0 0 0 0 .09 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;box-shadow:inset 0 0 160px rgba(120,95,60,.13)}
-body.sealed{overflow:hidden;height:100svh}
-h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em;line-height:1.05}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 var(--sans)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.015em}
 p{margin:0}
-.sc{font:600 11px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
-.hand{font-family:var(--hand);font-weight:500}
-:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:2px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 
-/* layout */
-.wrap{padding:0 var(--pad);max-width:1200px;margin:0 auto}
-.grid{display:grid;grid-template-columns:1fr;gap:22px}
-@media(min-width:900px){
-  .grid{grid-template-columns:repeat(12,1fr);gap:28px}
-  .g-side{grid-column:1/4}.g-main{grid-column:4/11}.g-wide{grid-column:4/13}
-}
-.sec{padding:clamp(88px,14vh,150px) 0}
-.sec-head{display:flex;align-items:baseline;gap:14px;padding-top:14px;border-top:1px solid var(--rule)}
-.sec-head .n{font:italic 400 17px/1 var(--serif);color:var(--acc)}
-@media(min-width:900px){.sec-head{flex-direction:column;gap:10px;position:sticky;top:36px}}
-.orn{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 0;color:var(--acc)}
-.orn::before,.orn::after{content:"";height:1px;width:min(22vw,140px);background:linear-gradient(90deg,transparent,var(--rule))}
-.orn::after{transform:scaleX(-1)}
-.orn i{width:7px;height:7px;border:1px solid currentColor;transform:rotate(45deg)}
+.wrap{max-width:680px;margin:0 auto;padding:0 22px}
+.label{display:inline-block;font:600 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
-.lines .ln{opacity:0;transition:opacity 1s var(--ease);transition-delay:calc(var(--i)*.42s)}
-.lines.in .ln{opacity:1}
 
-/* ---------- 1. envelope ---------- */
-.intro{min-height:100svh;display:grid;align-content:center;padding:56px var(--pad) 72px;gap:30px;max-width:1200px;margin:0 auto}
-@media(min-width:900px){.intro{grid-template-columns:.9fr 1.1fr;align-items:center;gap:72px}}
-.intro-text .sc{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.intro-text .sc::before{content:"";width:28px;height:1px;background:var(--acc)}
-.intro-label{font-size:clamp(32px,4.4vw,46px);line-height:1.05;transform:rotate(-2deg);transform-origin:left;display:inline-block}
-.intro-hint{margin-top:20px;color:var(--ink-2);font-size:15px;transition:opacity .4s}
-.scroll-cue{opacity:0;margin-top:22px;display:flex;align-items:center;gap:12px;transition:opacity .8s ease 1.7s}
-.scroll-cue::after{content:"";width:1px;height:34px;background:var(--ink);animation:drip 2.2s var(--ease) infinite;transform-origin:top}
-@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.opened .scroll-cue{opacity:1}
-.opened .intro-hint{opacity:0}
+/* hero */
+.hero{min-height:92svh;display:flex;align-items:center;padding:64px 0 48px}
+.hero .label{margin-bottom:22px}
+.hero h1{font-size:clamp(40px,9vw,64px);line-height:1.08;font-weight:400}
+.hero h1 em{font-style:italic;color:var(--acc)}
+.hero p{margin-top:22px;font-size:clamp(18px,2.4vw,20px);color:var(--ink-2);max-width:32ch}
+.read{margin-top:36px;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+.read:hover{background:var(--ink);color:var(--bg)}
+.read svg{width:14px;height:14px}
 
-.env{position:relative;width:min(86vw,480px);aspect-ratio:1.55;margin-top:110px;justify-self:center;perspective:1400px}
-@media(min-width:900px){.env{margin-top:140px;justify-self:end}}
-.env::after{content:"";position:absolute;left:8%;right:8%;bottom:-26px;height:30px;background:radial-gradient(closest-side,rgba(70,50,30,.28),transparent);z-index:-1}
-.env-back{position:absolute;inset:0;background:#DCD0BD;border-radius:4px}
-.letter{position:absolute;left:6%;right:6%;top:5%;bottom:5%;background:var(--paper-hi);border-radius:2px;padding:7% 8%;
-  box-shadow:0 1px 2px rgba(0,0,0,.08);transition:transform 1.3s var(--ease) .6s;z-index:2;
-  background-image:repeating-linear-gradient(transparent 0 27px,rgba(28,27,25,.07) 27px 28px);background-position:0 54px}
-.letter .to{font:italic 400 clamp(26px,6vw,34px)/1 var(--serif)}
-.letter .sub{font-size:12px;color:var(--ink-3);margin-top:10px;letter-spacing:.04em}
-.env-front{position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:4px;
-  background:linear-gradient(165deg,#EEE6D8,#E5DBCB 70%,#DFD4C2);
-  clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
-.env-front::before{content:"";position:absolute;inset:0;
-  background:linear-gradient(to top right,transparent calc(50% - .6px),rgba(28,27,25,.1) 50%,transparent calc(50% + .6px)) left/50% 100% no-repeat,
-             linear-gradient(to top left,transparent calc(50% - .6px),rgba(28,27,25,.1) 50%,transparent calc(50% + .6px)) right/50% 100% no-repeat}
-.addr{position:absolute;left:8%;bottom:11%;z-index:4;pointer-events:none}
-.addr b{display:block;font:italic 400 clamp(22px,5vw,28px)/1 var(--serif);color:var(--ink);font-weight:400}
-.addr span{display:block;width:120px;height:1px;background:var(--rule);margin-top:9px}
-.postmark{position:absolute;right:6%;bottom:9%;width:84px;height:84px;z-index:4;pointer-events:none;color:var(--acc);opacity:.62;transform:rotate(-14deg)}
-.flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:5;transform-origin:top;transition:transform .85s var(--ease) .15s,z-index 0s .55s}
-.flap::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#EAE1D2,#DFD3C0);clip-path:polygon(0 0,100% 0,50% 100%)}
-.flap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,rgba(60,40,20,.08));clip-path:polygon(0 0,100% 0,50% 100%)}
-.seal{position:absolute;left:50%;top:60%;width:80px;height:80px;margin:-40px 0 0 -40px;z-index:7;border-radius:50%}
-.seal .half{position:absolute;inset:0;transition:transform .75s var(--ease),opacity .6s ease .25s}
-.seal .l{clip-path:polygon(0 0,52% 0,44% 22%,56% 40%,42% 58%,54% 78%,46% 100%,0 100%)}
-.seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,46% 100%,54% 78%,42% 58%,56% 40%,44% 22%)}
-.seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(60,10,10,.32))}
-.seal::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(122,46,46,.35);animation:ring 2.8s ease-out infinite}
-@keyframes ring{0%{transform:scale(.8);opacity:0}30%{opacity:1}100%{transform:scale(1.28);opacity:0}}
-.open .seal::after{display:none}
-.open .seal .l{transform:translate(-28px,34px) rotate(-30deg);opacity:0}
-.open .seal .r{transform:translate(28px,38px) rotate(26deg);opacity:0}
-.open .seal{pointer-events:none}
-.open .flap{transform:rotateX(180deg);z-index:1}
-.open .letter{transform:translateY(-60%)}
+/* section */
+section{padding:56px 0}
+.sec-title{display:flex;align-items:baseline;gap:14px;margin-bottom:28px}
+.sec-title h2{font-size:clamp(28px,5vw,36px);line-height:1.15}
+.sec-title .label{flex:none}
 
-/* ---------- 2. counter (gentle) ---------- */
-.counter{height:200vh}
-.counter .stick{position:sticky;top:0;height:100svh;display:grid;align-content:center}
-.count-card{display:grid;gap:26px;align-items:end}
-@media(min-width:900px){.count-card{grid-template-columns:auto 1fr;gap:56px}}
-.num{font:400 clamp(120px,34vw,240px)/.8 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:var(--ink);display:flex;align-items:flex-end;gap:12px}
-.num small{font:italic 400 clamp(22px,4vw,30px)/1 var(--serif);color:var(--acc);padding-bottom:.35em}
-.ticks{display:flex;gap:7px;margin-bottom:18px}
-.ticks i{width:16px;height:2px;background:var(--rule);transition:background .4s}
-.ticks i.on{background:var(--acc)}
-.count-cap{max-width:34ch;font:italic 400 clamp(21px,2.4vw,26px)/1.4 var(--serif);color:var(--ink-2)}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;position:relative}
+.steps::before{content:"";position:absolute;left:17px;top:22px;bottom:22px;width:1px;background:var(--line)}
+.step{position:relative;padding-left:54px;margin-bottom:18px}
+.step:last-child{margin-bottom:0}
+.dot{position:absolute;left:0;top:18px;width:35px;height:35px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:500 14px/1 var(--serif);color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px 22px}
+.card h3{font-size:21px;line-height:1.25;margin-bottom:8px}
+.card p{color:var(--ink-2)}
+.card p+p{margin-top:10px}
 
-/* ---------- 3. timeline ---------- */
-.tl-hint{margin-bottom:24px;color:var(--ink-2);font-size:15px}
-.tl{list-style:none;margin:0;padding:0;position:relative}
-.tl::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--rule),var(--rule) 85%,transparent)}
-.node{position:relative;padding-left:40px}
-.node::before{content:"";position:absolute;left:3px;top:29px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--ink-2);transition:background .3s,border-color .3s,box-shadow .3s}
-.node.on::before{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px var(--acc-soft)}
-.node>button{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:16px;width:100%;text-align:left;min-height:66px;padding:15px 0;border-bottom:1px solid var(--rule)}
-.node .k{font:italic 400 20px/1 var(--serif);color:var(--acc);min-width:26px}
-.node .t{font:400 clamp(23px,3.2vw,30px)/1.15 var(--serif);transition:color .3s}
-.node>button:hover .t{color:var(--acc)}
-.node .pm{width:22px;height:22px;position:relative;transition:transform .45s var(--ease);align-self:center}
-.node .pm::before,.node .pm::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:var(--ink-2)}
-.node .pm::after{transform:rotate(90deg)}
-.node.on .pm{transform:rotate(135deg)}
-.node .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
-.node.on .body{grid-template-rows:1fr}
-.node .body>div{overflow:hidden}
-.node .card{margin:16px 0 26px 42px;padding:20px 22px;background:var(--paper-hi);border-left:2px solid var(--acc);box-shadow:0 14px 28px -22px rgba(60,40,20,.45)}
-.node .card p{max-width:56ch;font-size:17px;line-height:1.7}
-@media(max-width:600px){.node .card{margin-left:0}}
-
-.photo{display:block;position:relative;margin:22px 0 10px;max-width:min(100%,440px);transform:rotate(-1.6deg);background:#fff;padding:10px 10px 32px;box-shadow:0 1px 1px rgba(0,0,0,.08),0 20px 30px -18px rgba(40,30,20,.5);transition:transform .45s var(--ease)}
-.photo:hover{transform:rotate(-.4deg) scale(1.01)}
-.photo img{display:block;width:100%;height:auto}
-.photo::before,.photo::after{content:"";position:absolute;width:84px;height:24px;background:rgba(224,211,178,.75);box-shadow:0 1px 1px rgba(0,0,0,.06)}
-.photo::before{top:-11px;left:16px;transform:rotate(-7deg)}
-.photo::after{top:-9px;right:12px;transform:rotate(6deg)}
-.photo .cap{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;font-size:12px;color:var(--ink-3);letter-spacing:.04em}
-
+.shot{display:block;width:100%;margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0B141A;position:relative}
+.shot img{display:block;width:100%;height:auto}
+.shot span{display:block;text-align:center;font:500 13px/1 var(--sans);color:var(--acc);background:var(--acc-bg);padding:11px 0}
 dialog.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh}
-dialog.lb::backdrop{background:rgba(28,27,25,.88)}
-dialog.lb img{display:block;max-width:96vw;max-height:80vh;width:auto;height:auto}
-dialog.lb .close{display:block;margin:14px 0 0 auto;color:var(--paper);min-height:44px;min-width:44px;padding:0 6px}
+dialog.lb::backdrop{background:rgba(20,22,21,.88)}
+dialog.lb img{display:block;max-width:96vw;max-height:80vh;width:auto;height:auto;border-radius:8px}
+dialog.lb .close{display:block;margin:12px auto 0;min-height:44px;padding:0 20px;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;font-size:15px}
 
-/* ---------- 4. sides ---------- */
-.sides{display:grid;gap:18px}
-@media(min-width:700px){.sides{grid-template-columns:1fr 1fr;gap:24px}}
-.side{position:relative;display:block;width:100%;text-align:left;padding:26px 24px 30px;min-height:250px;background:var(--paper-hi);box-shadow:0 1px 0 rgba(0,0,0,.04),0 22px 36px -28px rgba(60,40,20,.5);overflow:hidden}
-.side .sc{display:block;margin-bottom:24px}
-.side .say{font:400 clamp(26px,3.6vw,34px)/1.15 var(--serif)}
-.mine .say em{color:var(--acc)}
-.mine{transform:rotate(-.6deg)}
-.hers{transform:rotate(.6deg);outline:1px dashed rgba(122,46,46,.4);outline-offset:-10px}
-.hers .ghost{display:block;filter:blur(6px);opacity:.7;transition:filter .8s var(--ease),opacity .6s}
-.hers .ghost i{display:block;height:10px;background:var(--ink-3);margin:13px 0;border-radius:2px;opacity:.5}
-.hers .ghost i:nth-child(2){width:84%}.hers .ghost i:nth-child(3){width:62%}.hers .ghost i:nth-child(4){width:74%}
-.hers .over{position:absolute;left:24px;right:24px;bottom:28px;font:italic 400 clamp(26px,3.6vw,34px)/1.15 var(--serif);transition:opacity .3s}
-.hers .over small{display:block;font:400 13px/1.4 var(--sans);color:var(--ink-2);margin-top:8px;font-style:normal}
-.hers .q{position:absolute;right:22px;bottom:-34px;font:400 220px/1 var(--serif);color:var(--acc);opacity:0;transform:translateY(24px);transition:opacity .6s,transform .9s var(--ease)}
-.hers.shown .ghost{filter:blur(14px);opacity:.12}
-.hers.shown .over{opacity:0}
-.hers.shown .q{opacity:1;transform:none}
-.hers:not(.shown):hover{background:#fff}
+/* apology */
+.note{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,6vw,44px);position:relative;overflow:hidden}
+.note::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--acc)}
+.note h2{font-size:clamp(34px,7vw,46px);line-height:1.1;margin-bottom:18px}
+.note p{font-size:clamp(18px,2.3vw,19.5px);line-height:1.75;color:var(--ink)}
+.note p+p{margin-top:14px}
+.note .sign{margin-top:24px;font:italic 400 19px/1 var(--serif);color:var(--ink-2)}
 
-/* ---------- 5. apology ---------- */
-.sheet{position:relative;background:var(--paper-hi);padding:clamp(30px,6vw,64px) clamp(24px,6vw,68px) clamp(38px,6vw,64px);box-shadow:0 1px 0 rgba(0,0,0,.04),0 40px 60px -40px rgba(60,40,20,.55);
-  background-image:linear-gradient(90deg,transparent 0 calc(clamp(24px,6vw,68px) - 18px),rgba(122,46,46,.22) calc(clamp(24px,6vw,68px) - 18px) calc(clamp(24px,6vw,68px) - 17px),transparent 0)}
-.sheet::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(224,211,178,.75);transform:rotate(-2deg)}
-.sorry{font-size:clamp(80px,18vw,160px);line-height:.9;color:var(--acc);min-height:1em;margin:0 0 26px -4px}
-.caret{display:inline-block;width:3px;height:.62em;background:var(--acc);margin-left:6px;vertical-align:-.02em;animation:blink 1s steps(1) infinite}
-.typed-done .caret{opacity:0;animation:none;transition:opacity .4s}
-@keyframes blink{50%{opacity:0}}
-.apo{font:400 clamp(22px,2.6vw,27px)/1.5 var(--serif);max-width:34ch}
-.apo .ln:first-child::first-letter{color:var(--acc)}
-.sheet .from{margin-top:30px;font:italic 400 20px/1 var(--serif);color:var(--ink-2)}
-
-/* ---------- 6. question ---------- */
-.qwrap{position:relative;padding-top:44px}
-.qmark{position:absolute;left:-6px;top:-14px;font:400 150px/1 var(--serif);color:var(--acc);opacity:.18;pointer-events:none}
-.qline{position:relative;font:400 clamp(32px,5.2vw,58px)/1.1 var(--serif);max-width:21ch}
-.qline em{color:var(--acc)}
-.qsub{margin-top:28px;color:var(--ink-2);max-width:42ch;font-size:17.5px;border-left:1px solid var(--acc);padding-left:16px}
-
-/* ---------- 7. verdict ---------- */
-.verdict{background:linear-gradient(180deg,rgba(236,228,215,0),var(--paper-2) 120px)}
+/* form */
+.ask{background:var(--acc-bg);border-radius:18px;padding:clamp(26px,6vw,44px)}
 fieldset{border:0;margin:0;padding:0;min-width:0}
-legend{font:400 clamp(30px,4.6vw,50px)/1.1 var(--serif);padding:0;margin-bottom:12px;max-width:22ch}
-.legend-sub{color:var(--ink-2);margin-bottom:28px;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
+legend{font:400 clamp(26px,5vw,32px)/1.2 var(--serif);padding:0;margin-bottom:8px}
+.hint{color:var(--ink-2);margin-bottom:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:420px){.chips{grid-template-columns:1fr}}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 20px;border:1px solid rgba(28,27,25,.5);border-radius:999px;font-size:16px;background:var(--paper-hi);transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease);cursor:pointer}
-.chip span::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .25s}
-.chip input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--paper-hi)}
-.chip input:checked+span::before{background:currentColor}
-.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
-.chip span:hover{border-color:var(--acc);transform:translateY(-1px)}
-.field{margin-top:36px}
-.field label{display:block;margin-bottom:10px}
-textarea{width:100%;min-height:140px;resize:vertical;font:400 17px/1.6 var(--sans);color:var(--ink);background:var(--paper-hi);border:1px solid var(--rule);border-bottom:1px solid var(--ink);padding:14px 16px;border-radius:0;
-  background-image:repeating-linear-gradient(transparent 0 26.2px,rgba(28,27,25,.06) 26.2px 27.2px);background-attachment:local;background-position:0 13px}
-textarea:focus{outline:none;border-color:var(--acc)}
-.send{margin-top:26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.btn{min-height:54px;padding:0 32px;background:var(--ink);color:var(--paper);font:500 16px/1 var(--sans);letter-spacing:.03em;display:inline-flex;align-items:center;gap:14px;transition:background .3s,opacity .3s}
-.btn::after{content:"";width:22px;height:1px;background:currentColor;transition:width .35s var(--ease)}
-.btn:not(:disabled):hover{background:var(--acc)}
-.btn:not(:disabled):hover::after{width:36px}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.send small{color:var(--ink-2);font-size:14px}
+.chip span{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:16px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink-3);transition:border .2s,box-shadow .2s}
+.chip input:checked+span{border-color:var(--acc);background:#fff;color:var(--acc);font-weight:500}
+.chip input:checked+span::before{border:5px solid var(--acc)}
+.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.chip span:hover{border-color:var(--acc)}
+.field{margin-top:22px}
+.field label{display:block;font-weight:500;margin-bottom:8px;font-size:15px}
+textarea{width:100%;min-height:120px;resize:vertical;font:400 16px/1.6 var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(31,92,92,.15)}
+.btn{margin-top:20px;width:100%;min-height:54px;border-radius:12px;background:var(--acc);color:#fff;font:600 16px/1 var(--sans);letter-spacing:.01em;transition:opacity .2s,background .2s}
+.btn:not(:disabled):hover{background:#174848}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{margin-top:10px;font-size:14px;color:var(--ink-2);text-align:center}
 
-/* ---------- 8. footer ---------- */
-footer{padding:70px 0 70px;background:var(--paper-2)}
-footer .hand{font-size:clamp(26px,3.4vw,32px);line-height:1.25;max-width:30ch;transform:rotate(-1deg);transform-origin:left}
-footer .sig{margin-top:34px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--rule);padding-top:14px}
-footer .sig b{font:italic 400 22px/1 var(--serif)}
+footer{padding:40px 0 64px;text-align:left}
+footer p{color:var(--ink-2);font-size:16px}
+footer .sign{margin-top:10px;font:italic 400 20px/1 var(--serif);color:var(--ink)}
 
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv,.lines .ln{opacity:1;transform:none}
+  *{transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
 }
 </style>
 </head>
-<body class="sealed">
+<body>
 
-<!-- 1. Envelope -->
-<header class="intro" id="top">
-  <div class="intro-text">
-    <span class="sc">For Hifza</span>
-    <p class="hand intro-label">It's 10 days late. But it's here.</p>
-    <p class="intro-hint" id="hint">Tap the seal to open it, whenever you're ready.</p>
-    <p class="sc scroll-cue" aria-hidden="true">Read on</p>
+<header class="hero">
+  <div class="wrap">
+    <span class="label">For Hifza</span>
+    <h1>A short note,<br><em>a little late.</em></h1>
+    <p>It's been about 10 days. I wanted to explain what happened, calmly and properly.</p>
+    <a class="read" href="#happened">Read
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    </a>
   </div>
-  <div class="env" id="env">
-    <div class="env-back"></div>
-    <div class="letter" aria-hidden="true">
-      <p class="to">Dear Hifza,</p>
-      <p class="sub">A few honest words, written slowly.</p>
-    </div>
-    <div class="env-front"></div>
-    <div class="addr" aria-hidden="true"><b>Hifza</b><span></span></div>
-    <svg class="postmark" viewBox="0 0 100 100" aria-hidden="true">
-      <defs><path id="pmc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1-72 0"/></defs>
-      <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.4"/>
-      <circle cx="50" cy="50" r="27" fill="none" stroke="currentColor" stroke-width=".8"/>
-      <text font-family="Inter Tight,sans-serif" font-size="9.5" letter-spacing="2.6" fill="currentColor"><textPath href="#pmc">TEN DAYS LATE · DEC 2026 ·</textPath></text>
-      <text x="50" y="58" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="24" fill="currentColor">10</text>
-    </svg>
-    <div class="flap"></div>
-    <button class="seal" id="seal" aria-label="Break the seal and open the letter">
-      <span class="half l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg></span>
-      <span class="half r"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#wax"/></svg></span>
-    </button>
-  </div>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <radialGradient id="wg" cx="38%" cy="34%" r="70%"><stop offset="0" stop-color="#9E4545"/><stop offset=".6" stop-color="#7A2E2E"/><stop offset="1" stop-color="#541D1D"/></radialGradient>
-      <g id="wax">
-        <path fill="url(#wg)" d="M50 3c6 0 9 4 14 5s10-1 13 3 2 9 5 13 8 6 9 11-3 9-3 15 4 10 3 15-6 7-9 11-2 9-6 12-9 1-14 3-8 6-12 6-8-4-13-5-10 1-13-3-2-8-6-12-8-6-9-11 3-9 3-15-4-10-3-15 6-7 9-11 2-9 6-12 9-1 14-3S44 3 50 3z"/>
-        <ellipse cx="38" cy="30" rx="12" ry="6" fill="#fff" opacity=".1" transform="rotate(-25 38 30)"/>
-        <circle cx="50" cy="51" r="27" fill="none" stroke="#5A1F1F" stroke-width="2" opacity=".7"/>
-        <circle cx="50" cy="51" r="23" fill="none" stroke="#B05A5A" stroke-width=".8" opacity=".5"/>
-        <text x="50" y="62" text-anchor="middle" font-family="Instrument Serif,Georgia,serif" font-style="italic" font-size="32" fill="#4A1919" opacity=".85">Q</text>
-      </g>
-    </defs>
-  </svg>
 </header>
 
-<main id="main" hidden>
-
-  <!-- 2. Counter -->
-  <section class="counter" id="counter" aria-labelledby="count-cap">
-    <div class="stick wrap">
-      <div class="grid">
-        <div class="g-side"><div class="sec-head"><span class="n">i.</span><span class="sc">Ten quiet days</span></div></div>
-        <div class="g-wide">
-          <div class="count-card">
-            <div>
-              <div class="ticks" id="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="num" aria-hidden="true"><span id="num">0</span><small>days</small></p>
-            </div>
-            <p class="count-cap" id="count-cap">Ten quiet days. I missed our conversations, and honestly, there wasn't anyone else I talked to.</p>
+<main>
+  <section id="happened" aria-labelledby="h-happened">
+    <div class="wrap">
+      <div class="sec-title rv"><h2 id="h-happened">What happened</h2></div>
+      <ol class="steps">
+        <li class="step rv">
+          <span class="dot" aria-hidden="true">1</span>
+          <div class="card">
+            <h3>The study day</h3>
+            <p>You took the day off college on my suggestion so we could study. The studying didn't end up happening that day, and we didn't get to talk about it.</p>
           </div>
-        </div>
+        </li>
+        <li class="step rv">
+          <span class="dot" aria-hidden="true">2</span>
+          <div class="card">
+            <h3>Thursday</h3>
+            <p>On Thursday you messaged me from college. My phone wasn't with me, and I only saw it a few hours later. I'm sorry I missed it.</p>
+          </div>
+        </li>
+        <li class="step rv">
+          <span class="dot" aria-hidden="true">3</span>
+          <div class="card">
+            <h3>When I saw it</h3>
+            <p>By then you had already left. I called a few times but couldn't reach you. I genuinely hadn't seen your message in time.</p>
+          </div>
+        </li>
+        <li class="step rv">
+          <span class="dot" aria-hidden="true">4</span>
+          <div class="card">
+            <h3>My reply</h3>
+            <p>After that, I sent this message. Looking back, it wasn't the right way to put things. I should have explained calmly instead, and I'm sorry for that.</p>
+            <button class="shot" id="shot" aria-label="View the screenshot larger">
+              <img src="assets/msg.jpg" width="662" height="151" loading="lazy" decoding="async" alt="Screenshot of the WhatsApp message I sent you at 11:42 AM.">
+              <span aria-hidden="true">Tap to enlarge</span>
+            </button>
+          </div>
+        </li>
+        <li class="step rv">
+          <span class="dot" aria-hidden="true">5</span>
+          <div class="card">
+            <h3>Why I was quiet</h3>
+            <p>Soon after, I became unwell with asthma-like symptoms, and it took a while to recover. That's the only reason I didn't write sooner. I'm feeling better now, so I wanted to explain properly.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sorry">
+    <div class="wrap">
+      <div class="note rv">
+        <h2 id="h-sorry">I'm sorry.</h2>
+        <p>If anything I said or did upset you, I sincerely apologise.</p>
+        <p>My silence over these days was only because I was unwell, not for any other reason.</p>
+        <p>You've always been kind and respectful towards me, and I value that a lot. I'd simply like to clear this up properly.</p>
+        <p class="sign">Qarib</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. Timeline -->
-  <section class="sec" aria-labelledby="tl-h">
-    <div class="wrap grid">
-      <div class="g-side"><div class="sec-head"><span class="n">ii.</span><span class="sc" id="tl-h">What actually happened</span></div></div>
-      <div class="g-main">
-        <p class="tl-hint rv">As honestly as I can remember it. Tap each one.</p>
-        <ol class="tl">
-          <li class="node rv">
-            <button aria-expanded="false" aria-controls="t1"><span class="k">01</span><span class="t">The day off</span><span class="pm" aria-hidden="true"></span></button>
-            <div class="body" id="t1"><div><div class="card"><p>You took the day off college because I'd suggested we study together. In the end the studying didn't happen on your side, and I didn't hear from you about it that day. I'm not saying this to blame you. I only wish we'd spoken, so neither of us was left guessing.</p></div></div></div>
-          </li>
-          <li class="node rv">
-            <button aria-expanded="false" aria-controls="t2"><span class="k">02</span><span class="t">Thursday</span><span class="pm" aria-hidden="true"></span></button>
-            <div class="body" id="t2"><div><div class="card"><p>On Thursday you messaged me from college, just "Qarib". My phone was away from me, and I only saw it a few hours later. I'm sorry I wasn't there when you reached out.</p></div></div></div>
-          </li>
-          <li class="node rv">
-            <button aria-expanded="false" aria-controls="t3"><span class="k">03</span><span class="t">After that</span><span class="pm" aria-hidden="true"></span></button>
-            <div class="body" id="t3"><div><div class="card"><p>By the time I saw it, I didn't know when you'd left, how, or where you'd gone. I called you several times. I understand you may have been upset with me, and that's completely fair. I just want you to know I genuinely hadn't seen your message in time.</p></div></div></div>
-          </li>
-          <li class="node rv">
-            <button aria-expanded="false" aria-controls="t4"><span class="k">04</span><span class="t">The reply</span><span class="pm" aria-hidden="true"></span></button>
-            <div class="body" id="t4"><div><div class="card">
-              <p>Then I sent you this message, and I didn't hear back.</p>
-              <button class="photo" id="photo" aria-label="Enlarge the screenshot of my message">
-                <img src="assets/msg.jpg" width="662" height="151" loading="lazy" decoding="async" alt="Screenshot of my WhatsApp message to you, sent at 11:42 AM, which didn't get a reply.">
-                <span class="cap"><span>11:42 AM</span><span>tap to enlarge</span></span>
-              </button>
-            </div></div></div>
-          </li>
-          <li class="node rv">
-            <button aria-expanded="false" aria-controls="t5"><span class="k">05</span><span class="t">What I should have said</span><span class="pm" aria-hidden="true"></span></button>
-            <div class="body" id="t5"><div><div class="card"><p>Looking back, that message probably hurt you more than it helped. I should have calmly explained everything instead. I'm sorry for that.</p></div></div></div>
-          </li>
-          <li class="node rv">
-            <button aria-expanded="false" aria-controls="t6"><span class="k">06</span><span class="t">Why it took this long</span><span class="pm" aria-hidden="true"></span></button>
-            <div class="body" id="t6"><div><div class="card"><p>After that I became quite unwell, with asthma-like symptoms, and the after-effects still come back now and then. That's why it took me so long to reach out. Today I finally felt better, and I thought a text might be easy to pass over, so I made this for you instead.</p></div></div></div>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <div class="orn" aria-hidden="true"><i></i></div>
-
-  <!-- 4. Two sides -->
-  <section class="sec" aria-labelledby="sides-h">
-    <div class="wrap grid">
-      <div class="g-side"><div class="sec-head"><span class="n">iii.</span><span class="sc" id="sides-h">Two sides</span></div></div>
-      <div class="g-wide">
-        <div class="sides">
-          <article class="side mine rv">
-            <span class="sc">My side</span>
-            <p class="say">Everything <em>above</em>, as honestly as I could tell it.</p>
-          </article>
-          <button class="side hers rv" id="hers" aria-label="Your side. You tell me. Tap to answer.">
-            <span class="sc">Your side</span>
-            <span class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            <span class="over" aria-hidden="true">You tell me<small>I'd really like to hear it. Tap here.</small></span>
-            <span class="q" aria-hidden="true">?</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Apology -->
-  <section class="sec" aria-labelledby="sorry-h" style="padding-top:0">
-    <div class="wrap grid">
-      <div class="g-side"><div class="sec-head"><span class="n">iv.</span><span class="sc">The apology</span></div></div>
-      <div class="g-main">
-        <div class="sheet rv">
-          <h2 class="hand sorry" id="sorry-h" aria-label="sorry"><span id="typed" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h2>
-          <p class="apo lines" id="apo">I'm sorry. If any part of this was my fault, I truly apologise, and I mean it. I'd only ask one thing: please don't read my silence as me not caring. I didn't message because I was unwell, nothing more. You're usually the one who reaches out first, and this time I wish it had been me sooner. I kept feeling I owed you an apology, so here it is, sincerely. I'm sorry.</p>
-          <p class="from">— Qarib</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Question -->
-  <section class="sec" aria-labelledby="q-h" style="padding-top:0">
-    <div class="wrap grid">
-      <div class="g-side"><div class="sec-head"><span class="n">v.</span><span class="sc">One honest question</span></div></div>
-      <div class="g-main qwrap">
-        <span class="qmark" aria-hidden="true">&ldquo;</span>
-        <h2 class="qline rv" id="q-h">You've told me I'm the place you feel safest and most at ease. So why let a little <em>ego and doubt</em> come between us?</h2>
-        <p class="qsub rv">I've shared so much with you, and there's honestly no one else I talk to the way I talk to you.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Verdict -->
-  <section class="sec verdict" id="verdict">
-    <div class="wrap grid">
-      <div class="g-side"><div class="sec-head"><span class="n">vi.</span><span class="sc">Your turn</span></div></div>
-      <form class="g-main" id="vform" novalidate>
-        <fieldset class="rv">
-          <legend>So, if you'd like to tell me: whose fault was it, and what really happened?</legend>
-          <p class="legend-sub">No wrong answers. I'll take whichever one you pick.</p>
+  <section id="ask" aria-labelledby="h-ask">
+    <div class="wrap">
+      <form class="ask rv" id="vform" novalidate>
+        <fieldset>
+          <legend id="h-ask">How do you see it?</legend>
+          <p class="hint">If you'd like to share your view, I'd genuinely like to hear it.</p>
           <div class="chips">
-            <label class="chip"><input type="radio" name="v" value="Mine"><span>Mine</span></label>
-            <label class="chip"><input type="radio" name="v" value="Yours"><span>Yours</span></label>
-            <label class="chip"><input type="radio" name="v" value="Both of ours"><span>Both of ours</span></label>
-            <label class="chip"><input type="radio" name="v" value="Nobody's, it was a misunderstanding"><span>Nobody's, it was a misunderstanding</span></label>
+            <label class="chip"><input type="radio" name="v" value="My mistake"><span>My mistake</span></label>
+            <label class="chip"><input type="radio" name="v" value="Your mistake"><span>Your mistake</span></label>
+            <label class="chip"><input type="radio" name="v" value="A bit of both"><span>A bit of both</span></label>
+            <label class="chip"><input type="radio" name="v" value="Just a misunderstanding"><span>Just a misunderstanding</span></label>
           </div>
         </fieldset>
-        <div class="field rv">
-          <label class="sc" for="msg">Anything else you'd like to say? I'm listening.</label>
+        <div class="field">
+          <label for="msg">Anything you'd like to add (optional)</label>
           <textarea id="msg" name="msg" rows="4"></textarea>
         </div>
-        <div class="send rv">
-          <button class="btn" type="submit" id="sendBtn" disabled>Send</button>
-          <small id="sendNote" aria-live="polite">Pick one first.</small>
-        </div>
+        <button class="btn" type="submit" id="sendBtn" disabled>Send on WhatsApp</button>
+        <p class="small" id="sendNote" aria-live="polite">Choose one option first.</p>
       </form>
     </div>
   </section>
-
 </main>
 
-<!-- 8. Footer -->
-<footer id="foot" hidden>
-  <div class="wrap grid">
-    <div class="g-main">
-      <p class="hand rv">This took me about four hours to make. Whenever you see it, I'd love to know. And I'd really like to hear how these ten days have been for you.</p>
-      <div class="sig"><b>Qarib</b><span class="sc">December 2026</span></div>
-    </div>
+<footer>
+  <div class="wrap">
+    <p>Thank you for taking the time to read this. I hope you've been well.</p>
+    <p class="sign">Qarib</p>
   </div>
 </footer>
 
 <dialog class="lb" id="lb" aria-label="Screenshot, enlarged">
-  <img src="assets/msg.jpg" alt="Screenshot of my WhatsApp message to you, sent at 11:42 AM, which didn't get a reply.">
-  <button class="close sc" id="lbClose" style="color:#F4EFE6">Close</button>
+  <img src="assets/msg.jpg" alt="Screenshot of the WhatsApp message I sent you at 11:42 AM.">
+  <button class="close" id="lbClose">Close</button>
 </dialog>
 
 <script>
 (function(){
   var WA_NUMBER = "923172748006";
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function(s){return document.querySelector(s)};
-  var go = function(el){ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'}); };
 
-  document.querySelectorAll('.lines').forEach(function(el){
-    var parts = el.textContent.trim().split(/(?<=[.?!])\s+/);
-    el.innerHTML = parts.map(function(p,i){return '<span class="ln" style="--i:'+i+'">'+p+'</span>'}).join(' ');
-  });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 
-  /* envelope */
-  $('#seal').addEventListener('click', function(){
-    $('#env').classList.add('open');
-    $('#main').hidden = false; $('#foot').hidden = false;
-    document.body.classList.remove('sealed');
-    setTimeout(function(){ document.body.classList.add('opened'); }, reduce ? 0 : 200);
-    setTimeout(function(){ go($('#counter')); }, reduce ? 50 : 2600);
-    initAfterOpen();
-  });
-
-  function initAfterOpen(){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
-    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
-
-    var sec = $('#counter'), num = $('#num'), ticks = document.querySelectorAll('#ticks i'), last = -1, ticking = false;
-    function upd(){
-      ticking = false;
-      var r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
-      var p = Math.min(1, Math.max(0, (-r.top + innerHeight*.2) / (span*.75)));
-      var n = reduce ? 10 : Math.round(p*10);
-      if(n === last) return; last = n; num.textContent = n;
-      ticks.forEach(function(t,i){ t.classList.toggle('on', i < n); });
-    }
-    addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(upd); } }, {passive:true});
-    addEventListener('resize', upd); upd();
-
-    var typed = $('#typed'), apo = $('#apo'), word = 'sorry';
-    var io2 = new IntersectionObserver(function(es){
-      if(!es[0].isIntersecting) return; io2.disconnect();
-      var done = function(){ typed.parentNode.classList.add('typed-done'); apo.classList.add('in'); };
-      if(reduce){ typed.textContent = word; done(); return; }
-      var i = 0;
-      setTimeout(function step(){
-        typed.textContent = word.slice(0, ++i);
-        if(i < word.length) setTimeout(step, 240 + Math.random()*150); else setTimeout(done, 600);
-      }, 500);
-    }, {threshold:.6});
-    io2.observe($('#sorry-h'));
-  }
-
-  /* timeline */
-  document.querySelectorAll('.node > button').forEach(function(b){
-    var body = document.getElementById(b.getAttribute('aria-controls'));
-    body.inert = true;
-    b.addEventListener('click', function(){
-      var on = b.parentNode.classList.toggle('on');
-      b.setAttribute('aria-expanded', on); body.inert = !on;
-    });
-  });
-
-  /* lightbox */
   var lb = $('#lb');
-  $('#photo').addEventListener('click', function(){ lb.showModal(); });
+  $('#shot').addEventListener('click', function(){ lb.showModal(); });
   $('#lbClose').addEventListener('click', function(){ lb.close(); });
   lb.addEventListener('click', function(e){ if(e.target === lb) lb.close(); });
 
-  /* her side */
-  var hers = $('#hers');
-  hers.addEventListener('click', function(){
-    if(hers.classList.contains('shown')){ go($('#verdict')); return; }
-    hers.classList.add('shown'); hers.setAttribute('aria-label', 'Your side: ?');
-    setTimeout(function(){ go($('#verdict')); }, reduce ? 0 : 1200);
-  });
-
-  /* verdict */
   var form = $('#vform'), btn = $('#sendBtn'), note = $('#sendNote');
   form.addEventListener('change', function(){
-    if(form.querySelector('input[name=v]:checked')){ btn.disabled = false; note.textContent = 'This opens WhatsApp.'; }
+    if(form.querySelector('input[name=v]:checked')){ btn.disabled = false; note.textContent = 'This opens WhatsApp with your answer.'; }
   });
   form.addEventListener('submit', function(e){
     e.preventDefault();
     var v = form.querySelector('input[name=v]:checked'); if(!v) return;
     var extra = $('#msg').value.trim();
-    var text = 'Verdict: ' + v.value + (extra ? '\n\n' + extra : '');
+    var text = 'My view: ' + v.value + (extra ? '\n\n' + extra : '');
     location.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text);
   });
 })();
